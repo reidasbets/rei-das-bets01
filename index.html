@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REI DAS BETS | Links Oficiais</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Configurações de cores e fundo degradê Azul Elétrico + Preto */
+    :root {
+      --blue-electric: #0088ff;
+      --blue-bright: #00a8ff;
+      --blue-neon: #00d4ff;
+      --bg-black: #000000;
+      --bg-surface: #050b18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: #f8fafc;
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 136, 255, 0.42) 0%, rgba(0, 212, 255, 0.14) 30%, rgba(0, 0, 0, 0) 64%),
+        radial-gradient(circle at 50% 52%, rgba(0, 212, 255, 0.08) 0%, rgba(0, 0, 0, 0) 58%),
+        linear-gradient(180deg, #050b18 0%, #02050b 52%, #000000 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Grade futurista sutil no fundo */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 168, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 168, 255, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Anel neon da foto de perfil ampliada */
+    .avatar-ring {
+      box-shadow:
+        0 0 24px rgba(0, 212, 255, 0.55),
+        0 0 54px rgba(0, 136, 255, 0.35),
+        inset 0 0 18px rgba(0, 168, 255, 0.22);
+    }
+
+    /* Destaque extra e animação de brilho para o 1º botão: ROLETA PREMIADA */
+    @keyframes roletaPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 20px rgba(0, 212, 255, 0.52),
+          0 0 42px rgba(0, 136, 255, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 0 30px rgba(0, 212, 255, 0.85),
+          0 0 58px rgba(0, 136, 255, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+    }
+
+    .btn-roleta {
+      background: linear-gradient(95deg, #0055cc 0%, #0088ff 48%, #00d4ff 100%);
+      border: 1.5px solid #00d4ff;
+      animation: roletaPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Efeito de faixa de luz passando pelo botão principal */
+    @keyframes shimmer {
+      0% { transform: translateX(-130%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-130%) skewX(-20deg);
+      animation: shimmer 3.2s infinite;
+      pointer-events: none;
+    }
+
+    /* Caixinhas do rodapé com contorno azul neon */
+    .neon-box {
+      background: rgba(5, 11, 24, 0.86);
+      border: 1px solid #00d4ff;
+      box-shadow:
+        0 0 10px rgba(0, 212, 255, 0.3),
+        inset 0 0 10px rgba(0, 136, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neon-box:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 18px rgba(0, 212, 255, 0.6),
+        inset 0 0 14px rgba(0, 168, 255, 0.25);
+    }
+
+    /* Animação suave de entrada */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-grid antialiased selection:bg-sky-500/30 selection:text-white">
+  <main class="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-between px-4 py-8 sm:px-6 sm:py-10">
+    <!-- Brilho azul sutil atrás do conteúdo central -->
+    <div
+      class="pointer-events-none absolute left-1/2 top-48 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-[#0088ff]/22 blur-[95px]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- PARTE SUPERIOR: Perfil + Botões -->
+    <div class="w-full">
+      <!-- Cabeçalho / Perfil -->
+      <header class="fade-up flex flex-col items-center text-center" style="animation-delay: 0.05s;">
+        <!-- Avatar Circular AMPLIADO (176px no celular, 192px no desktop) com object-contain -->
+        <div
+          class="avatar-ring relative mb-5 flex h-[176px] w-[176px] items-center justify-center rounded-full border-[3px] border-[#00d4ff] bg-gradient-to-b from-[#081736] to-[#050b18] p-2 sm:h-[192px] sm:w-[192px]"
+        >
+          <div class="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#050b18] p-1.5">
+            <img
+              src="GEM_PHOTO_152E5B7E-DAE0-4A46-9CBB-C10285D0A58A_L0_001_38269649-76D7-41AD-A2E1-6A8247D7C167_53D84F0F-E12D-4192-A685-ADEA4A734429.png"
+              alt="REI DAS BETS"
+              class="h-full w-full rounded-full object-contain"
+              onerror="this.onerror=null;this.src='https://placehold.co/380x380/050b18/00d4ff?text=REI+DAS+BETS';"
+            />
+          </div>
+          <!-- Indicador Online -->
+          <span
+            class="absolute bottom-3 right-3 h-5 w-5 rounded-full border-2 border-[#050b18] bg-[#00d4ff] shadow-[0_0_12px_#00d4ff]"
+            aria-label="Online"
+          ></span>
+        </div>
+
+        <!-- Nome + Selo de Verificado Azul -->
+        <div class="flex items-center justify-center gap-2">
+          <h1 class="text-2xl font-black tracking-wide text-white drop-shadow-[0_0_12px_rgba(0,168,255,0.45)] sm:text-[28px]">
+            REI DAS BETS
+          </h1>
+          <!-- Selo de Verificado Azul SVG (#1D9BF0) -->
+          <svg
+            class="h-6 w-6 shrink-0 drop-shadow-[0_0_8px_rgba(29,155,240,0.7)] sm:h-7 sm:w-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-label="Verificado"
+          >
+            <path
+              d="M12 2L14.85 3.68L18.14 3.86L19.82 6.71L22 9.21L21.29 12.44L22 15.67L19.82 18.17L18.14 21.02L14.85 21.2L12 22.88L9.15 21.2L5.86 21.02L4.18 18.17L2 15.67L2.71 12.44L2 9.21L4.18 6.71L5.86 3.86L9.15 3.68L12 2Z"
+              fill="#1D9BF0"
+            />
+            <path
+              d="M8.5 12.3L10.8 14.6L15.6 9.8"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Frase abaixo do nome -->
+        <p class="mt-1.5 text-sm font-medium tracking-wide text-sky-200/90 sm:text-[15px]">
+          Bem vindo, e Divirta-se.
+        </p>
+
+        <!-- Linha divisória neon -->
+        <div class="mt-5 h-px w-32 bg-gradient-to-r from-transparent via-[#00d4ff]/85 to-transparent"></div>
+      </header>
+
+      <!-- BOTÕES PRINCIPAIS (ORDEM EXATA) -->
+      <nav class="mt-6 flex flex-col gap-3.5" aria-label="Links principais">
+        <!-- 1º BOTÃO: ROLETA PREMIADA -->
+        <a
+          href="#"
+          data-link-name="ROLETA PREMIADA"
+          class="fade-up btn-roleta shimmer group relative flex w-full items-center justify-between overflow-hidden rounded-2xl px-5 py-4 text-white transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          style="animation-delay: 0.1s;"
+        >
+          <div class="relative z-10 flex items-center gap-3.5">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+              <!-- Ícone de Roleta -->
+              <svg class="h-6 w-6 text-white transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6" />
+              </svg>
+            </span>
+            <div class="text-left">
+              <span class="block text-base font-black tracking-wide sm:text-[17px]">ROLETA PREMIADA</span>
+              <span class="block text-[11px] font-medium text-sky-100/95">Toque para girar e concorrer</span>
+            </div>
+          </div>
+          <svg class="relative z-10 h-5 w-5 text-white transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </a>
+
+        <!-- 2º BOTÃO: LANÇAMENTOS (Abre a tela interna com os 10 slots) -->
+        <button
+          type="button"
+          id="open-lancamentos-btn"
+          class="fade-up group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/50 bg-[#050b18]/88 px-5 py-3.5 text-white backdrop-blur-md transition-all duration-300 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_20px_rgba(0,168,255,0.35)] active:scale-[0.98]"
+          style="animation-delay: 0.18s;"
+        >
+          <div class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00a8ff]/30 bg-[#0088ff]/15 text-[#00d4ff]">
+              <!-- Ícone Foguete / Novidade -->
+              <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+              </svg>
+            </span>
+            <div class="text-left">
+              <span class="block text-sm font-bold tracking-wider sm:text-[15px]">LANÇAMENTOS</span>
+              <span class="block text-[10px] font-medium text-sky-300/75">Toque para ver os links</span>
+            </div>
+          </div>
+          <svg class="h-5 w-5 text-sky-400/80 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- 3º BOTÃO: GRUPO DO WHATSAPP -->
+        <a
+          href="https://chat.whatsapp.com/Bm26aJuhku46HoBrgnRGP8?s=cl&p=i&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-link-name="GRUPO DO WHATSAPP"
+          class="fade-up group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/50 bg-[#050b18]/88 px-5 py-3.5 text-white backdrop-blur-md transition-all duration-300 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_20px_rgba(0,168,255,0.35)] active:scale-[0.98]"
+          style="animation-delay: 0.26s;"
+        >
+          <div class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00a8ff]/30 bg-[#0088ff]/15 text-[#00d4ff]">
+              <!-- Ícone WhatsApp -->
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2.01 1.42-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z" />
+              </svg>
+            </span>
+            <span class="text-sm font-bold tracking-wider sm:text-[15px]">GRUPO DO WHATSAPP</span>
+          </div>
+          <svg class="h-5 w-5 text-sky-400/80 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </a>
+
+        <!-- 4º BOTÃO: GRUPO DO TELEGRAM -->
+        <a
+          href="https://t.me/+qf7lbQ7Yia8zYWEx"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-link-name="GRUPO DO TELEGRAM"
+          class="fade-up group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/50 bg-[#050b18]/88 px-5 py-3.5 text-white backdrop-blur-md transition-all duration-300 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_20px_rgba(0,168,255,0.35)] active:scale-[0.98]"
+          style="animation-delay: 0.34s;"
+        >
+          <div class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00a8ff]/30 bg-[#0088ff]/15 text-[#00d4ff]">
+              <!-- Ícone Telegram -->
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+            </span>
+            <span class="text-sm font-bold tracking-wider sm:text-[15px]">GRUPO DO TELEGRAM</span>
+          </div>
+          <svg class="h-5 w-5 text-sky-400/80 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+
+    <!-- RODAPÉ: Caixinhas com contorno Azul Neon + Símbolos dos Jogos -->
+    <footer class="fade-up mt-10 w-full" style="animation-delay: 0.42s;">
+      <!-- 3 Caixinhas com contorno Azul Neon -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="neon-box flex flex-col items-center justify-center rounded-xl px-2 py-3 text-center">
+          <span class="mb-1 text-base leading-none text-[#00d4ff]" aria-hidden="true">💸</span>
+          <span class="text-[10px] font-extrabold leading-tight tracking-wide text-white sm:text-[11px]">
+            SORTEIOS<br />DE PIX
+          </span>
+        </div>
+
+        <div class="neon-box flex flex-col items-center justify-center rounded-xl px-2 py-3 text-center">
+          <span class="mb-1 text-base leading-none text-[#00d4ff]" aria-hidden="true">🎯</span>
+          <span class="text-[10px] font-extrabold leading-tight tracking-wide text-white sm:text-[11px]">
+            DINÂMICAS
+          </span>
+        </div>
+
+        <div class="neon-box flex flex-col items-center justify-center rounded-xl px-2 py-3 text-center">
+          <span class="mb-1 text-base leading-none text-[#00d4ff]" aria-hidden="true">🎁</span>
+          <span class="text-[10px] font-extrabold leading-tight tracking-wide text-white sm:text-[11px]">
+            BANCA<br />GRÁTIS
+          </span>
+        </div>
+      </div>
+
+      <!-- Linha divisória sutil -->
+      <div class="my-5 h-px w-full bg-gradient-to-r from-transparent via-[#00a8ff]/35 to-transparent"></div>
+
+      <!-- Símbolos dos Jogos: PG . TADA . PRAGMATIC . WG -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Provedores de jogos">
+        <span class="rounded-lg border border-sky-400/25 bg-[#050b18]/85 px-3 py-1.5 text-[11px] font-black tracking-widest text-sky-100/90 shadow-[0_0_10px_rgba(0,136,255,0.14)]">
+          PG
+        </span>
+        <span class="rounded-lg border border-sky-400/25 bg-[#050b18]/85 px-3 py-1.5 text-[11px] font-black tracking-widest text-sky-100/90 shadow-[0_0_10px_rgba(0,136,255,0.14)]">
+          TADA
+        </span>
+        <span class="rounded-lg border border-sky-400/25 bg-[#050b18]/85 px-3 py-1.5 text-[11px] font-black tracking-widest text-sky-100/90 shadow-[0_0_10px_rgba(0,136,255,0.14)]">
+          PRAGMATIC
+        </span>
+        <span class="rounded-lg border border-sky-400/25 bg-[#050b18]/85 px-3 py-1.5 text-[11px] font-black tracking-widest text-sky-100/90 shadow-[0_0_10px_rgba(0,136,255,0.14)]">
+          WG
+        </span>
+      </div>
+
+      <!-- Direitos autorais -->
+      <p class="mt-4 text-center text-[10px] font-medium tracking-wider text-slate-500">
+        © REI DAS BETS • Jogue com responsabilidade • +18
+      </p>
+    </footer>
+  </main>
+
+  <!-- TELA / MODAL INTERNO DE LANÇAMENTOS (10 Opções + Botão Voltar) -->
+  <div
+    id="lancamentos-modal"
+    class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/90 px-4 py-6 opacity-0 backdrop-blur-md transition-all duration-300"
+    aria-hidden="true"
+  >
+    <div
+      id="lancamentos-panel"
+      class="relative flex max-h-[90vh] w-full max-w-[440px] translate-y-6 scale-95 flex-col overflow-hidden rounded-3xl border border-[#00d4ff]/65 bg-gradient-to-b from-[#050b18] via-[#02050b] to-[#000000] shadow-[0_0_40px_rgba(0,136,255,0.38)] transition-all duration-300"
+    >
+      <!-- Cabeçalho do Modal com Botão Voltar -->
+      <div class="flex items-center justify-between border-b border-[#00a8ff]/25 bg-[#050b18]/90 px-5 py-4 backdrop-blur-md">
+        <button
+          type="button"
+          id="close-lancamentos-btn"
+          class="flex items-center gap-1.5 rounded-xl border border-[#00d4ff]/45 bg-[#0088ff]/15 px-3 py-2 text-xs font-bold tracking-wide text-[#00d4ff] transition-all hover:border-[#00d4ff] hover:bg-[#0088ff]/30 active:scale-95"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          Voltar
+        </button>
+
+        <div class="text-right">
+          <h2 class="text-base font-black tracking-wider text-white">LANÇAMENTOS</h2>
+          <p class="text-[10px] font-medium text-sky-300/80">Escolha uma opção abaixo</p>
+        </div>
+      </div>
+
+      <!-- Lista Rolável com os 10 Botões de Lançamentos -->
+      <div class="flex-1 overflow-y-auto px-5 py-4">
+        <div class="flex flex-col gap-3">
+          <!--
+            =====================================================================
+            COMO EDITAR SEUS LINKS:
+            Em cada botão abaixo, substitua o href="#" pelo seu link real
+            (exemplo: href="https://seusite.com/lancamento1")
+            e altere o texto "LANÇAMENTO XX" para o nome desejado.
+
+            COMO ADICIONAR MAIS OPÇÕES (ex: 11, 12, 13...):
+            Copie um bloco inteiro <a ...> ... </a> abaixo e cole logo em seguida
+            antes do fechamento da <div>, mudando o número e o link!
+            =====================================================================
+          -->
+
+          <!-- LANÇAMENTO 01 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 01" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">01</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 01</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 02 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 02" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">02</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 02</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 03 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 03" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">03</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 03</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 04 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 04" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">04</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 04</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 05 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 05" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">05</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 05</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 06 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 06" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">06</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 06</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 07 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 07" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">07</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 07</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 08 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 08" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">08</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 08</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 09 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 09" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">09</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 09</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+
+          <!-- LANÇAMENTO 10 -->
+          <a href="#" target="_blank" rel="noopener noreferrer" data-link-name="LANÇAMENTO 10" class="group flex w-full items-center justify-between rounded-2xl border border-[#0088ff]/45 bg-[#050b18]/90 px-4 py-3.5 text-white transition-all duration-200 hover:scale-[1.015] hover:border-[#00d4ff] hover:bg-[#0a162e] hover:shadow-[0_0_16px_rgba(0,212,255,0.3)] active:scale-[0.98]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00d4ff]/35 bg-[#0088ff]/20 text-xs font-black text-[#00d4ff]">10</span>
+              <span class="text-sm font-bold tracking-wider">LANÇAMENTO 10</span>
+            </div>
+            <svg class="h-4 w-4 text-sky-400 transition-transform group-hover:translate-x-1 group-hover:text-[#00d4ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso discreto para links ainda não configurados -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 w-[90%] max-w-sm -translate-x-1/2 translate-y-4 rounded-xl border border-[#00d4ff]/65 bg-[#050b18]/95 px-4 py-3 text-center text-xs font-medium text-sky-100 opacity-0 shadow-[0_0_24px_rgba(0,168,255,0.38)] backdrop-blur-md transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // Controle da tela interna de LANÇAMENTOS
+    const openLancamentosBtn = document.getElementById('open-lancamentos-btn');
+    const closeLancamentosBtn = document.getElementById('close-lancamentos-btn');
+    const lancamentosModal = document.getElementById('lancamentos-modal');
+    const lancamentosPanel = document.getElementById('lancamentos-panel');
+
+    function openLancamentos() {
+      lancamentosModal.classList.remove('pointer-events-none', 'opacity-0');
+      lancamentosModal.classList.add('opacity-100');
+      lancamentosPanel.classList.remove('translate-y-6', 'scale-95');
+      lancamentosPanel.classList.add('translate-y-0', 'scale-100');
+      lancamentosModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLancamentos() {
+      lancamentosModal.classList.add('pointer-events-none', 'opacity-0');
+      lancamentosModal.classList.remove('opacity-100');
+      lancamentosPanel.classList.add('translate-y-6', 'scale-95');
+      lancamentosPanel.classList.remove('translate-y-0', 'scale-100');
+      lancamentosModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    openLancamentosBtn.addEventListener('click', openLancamentos);
+    closeLancamentosBtn.addEventListener('click', closeLancamentos);
+
+    // Fechar ao clicar fora do painel
+    lancamentosModal.addEventListener('click', (event) => {
+      if (event.target === lancamentosModal) {
+        closeLancamentos();
+      }
+    });
+
+    // Fechar com a tecla ESC
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lancamentosModal.getAttribute('aria-hidden') === 'false') {
+        closeLancamentos();
+      }
+    });
+
+    document.querySelectorAll('a[data-link-name]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') {
+          event.preventDefault();
+          const name = link.getAttribute('data-link-name');
+          showToast(`Adicione o link real de "${name}" no atributo href.`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
